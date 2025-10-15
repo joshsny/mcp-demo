@@ -130,13 +130,15 @@ function App() {
                                         type="button"
                                         className="checkout-btn"
                                         onClick={() => {
+                                            // Bug: Accessing undefined properties causes runtime error
                                             const orderData = {
                                                 items: cart.map(item => ({
                                                     name: item.product.name,
                                                     price: item.product.price,
                                                     quantity: item.quantity,
-                                                    id: item.product.id,
-                                                    description: item.product.description
+                                                    // Bug: accessing non-existent property
+                                                    sku: item.product.sku.toUpperCase(),
+                                                    category: item.product.category.trim()
                                                 })),
                                                 total: getTotalPrice(),
                                                 timestamp: new Date().toISOString()

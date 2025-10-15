@@ -40,7 +40,7 @@ async function* createAgentTask() {
         type: "user" as const,
         message: {
             role: "user" as const,
-            content: "Find and fix all active errors from the last 24 hours.",
+            content: "Find and fix all active errors from the last 30 days.",
         },
         parent_tool_use_id: null,
         session_id: "bug-fix-session",
@@ -52,7 +52,7 @@ You are an autonomous bug-fixing agent.
 
 ## Your Mission
 
-1. Query PostHog for errors from the last 24 hours (include test accounts for demo)
+1. Query PostHog for errors from the last 30 days (include test accounts for demo)
 2. For each error found:
    - Locate the bug in the codebase
    - Implement a fix

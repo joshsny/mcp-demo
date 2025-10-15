@@ -137,8 +137,8 @@ function App() {
                                                     name: item.product.name,
                                                     price: item.product.price,
                                                     quantity: item.quantity,
-                                                    id: item.product.id,
-                                                    description: item.product.description
+                                                    sku: item.product.sku.toUpperCase(),
+                                                    category: item.product.category.trim()
                                                 })),
                                                 total: getTotalPrice(),
                                                 timestamp: new Date().toISOString()
